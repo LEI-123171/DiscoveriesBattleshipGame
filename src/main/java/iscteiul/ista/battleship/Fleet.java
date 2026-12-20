@@ -158,7 +158,7 @@ public class Fleet implements IFleet {
      *
      * @param category the category of ships of interest, must not be {@code null}
      */
-    public void printhipsByCategory(String category) {
+    public void printShipsByCategory(String category) {
         assert category != null;
 
         printShips(getShipsLike(category));
