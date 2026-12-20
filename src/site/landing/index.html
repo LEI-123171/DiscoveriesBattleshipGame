@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batalha Naval — Descobrimentos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f0e5;
+            color: #233746;
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, #102637, #24566b);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            border-bottom: 5px solid #c9a45c;
+        }
+
+        header h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin: 10px 0;
+        }
+
+        header p {
+            color: #e5d5ad;
+            font-size: 1.2rem;
+        }
+
+        .anchor {
+            font-size: 55px;
+            color: #d7b46b;
+        }
+
+        nav {
+            background: #102637;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #d7b46b;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            border-top: 4px solid #c9a45c;
+            box-shadow: 0 5px 15px #10263712;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            color: #173c50;
+            border-bottom: 1px solid #ddd2ba;
+            padding-bottom: 12px;
+        }
+
+        h3 {
+            color: #24566b;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #173c50;
+            color: white;
+        }
+
+        td, th {
+            text-align: left;
+            padding: 14px;
+            border-bottom: 1px solid #e6e1d6;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8f5ed;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .rule {
+            padding: 20px;
+            background: #f5f0e5;
+            border-radius: 8px;
+        }
+
+        .example {
+            background: #eaf1f4;
+            padding: 22px;
+            border-left: 5px solid #24566b;
+            border-radius: 6px;
+        }
+
+        .hit {
+            color: #a42e2e;
+            font-weight: bold;
+        }
+
+        .water {
+            color: #24698f;
+            font-weight: bold;
+        }
+
+        .button {
+            display: inline-block;
+            background: #173c50;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin: 6px 6px 6px 0;
+        }
+
+        .button:hover {
+            background: #32657a;
+        }
+
+        a {
+            color: #24566b;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #c9a45c;
+            outline-offset: 4px;
+        }
+
+        footer {
+            background: #102637;
+            color: #e5d5ad;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 45px 15px;
+            }
+
+            section {
+                padding: 18px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            td, th {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="anchor" aria-hidden="true">⚓</div>
+    <h1>Batalha Naval — Descobrimentos</h1>
+    <p>Discoveries Battleship Game</p>
+    <p>Estratégia naval na época dos Descobrimentos Portugueses</p>
+</header>
+
+<nav aria-label="Navegação principal">
+    <a href="#projeto">O Projeto</a>
+    <a href="#navios">Navios</a>
+    <a href="#regras">Regras</a>
+    <a href="#exemplo">Exemplo</a>
+    <a href="#equipa">Equipa</a>
+    <a href="#documentacao">Documentação</a>
+</nav>
+
+<main>
+
+    <section id="projeto">
+        <h2>Sobre o Projeto</h2>
+
+        <p>
+            <strong>Batalha Naval — Descobrimentos</strong>
+            é uma adaptação do clássico jogo Batalha Naval,
+            inspirada na época dos Descobrimentos.
+        </p>
+
+        <p>
+            Dois jogadores posicionam estrategicamente as suas
+            frotas e tentam descobrir a localização dos navios
+            adversários.
+        </p>
+
+        <p>
+            O objetivo é <strong>afundar toda a frota inimiga
+            antes do adversário.</strong>
+        </p>
+    </section>
+
+    <section id="navios">
+        <h2>Tipos de Navios</h2>
+
+        <p>
+            Os navios tradicionais foram adaptados à época dos
+            Descobrimentos, mantendo as respetivas dimensões
+            e quantidades.
+        </p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                <tr>
+                    <th>Batalha Naval</th>
+                    <th>Descobrimentos</th>
+                    <th>English</th>
+                    <th>Dimensão</th>
+                    <th>Quantidade</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+                    <td>Porta-aviões</td>
+                    <td><strong>Galeão</strong></td>
+                    <td>Galleon</td>
+                    <td>5</td>
+                    <td>1</td>
+                </tr>
+
+                <tr>
+                    <td>Navio de 4 canhões</td>
+                    <td><strong>Fragata</strong></td>
+                    <td>Frigate</td>
+                    <td>4</td>
+                    <td>1</td>
+                </tr>
+
+                <tr>
+                    <td>Navio de 3 canhões</td>
+                    <td><strong>Nau</strong></td>
+                    <td>Carrack</td>
+                    <td>3</td>
+                    <td>2</td>
+                </tr>
+
+                <tr>
+                    <td>Navio de 2 canhões</td>
+                    <td><strong>Caravela</strong></td>
+                    <td>Caravel</td>
+                    <td>2</td>
+                    <td>3</td>
+                </tr>
+
+                <tr>
+                    <td>Submarino</td>
+                    <td><strong>Barca</strong></td>
+                    <td>Barge</td>
+                    <td>1</td>
+                    <td>4</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Para saber mais</h3>
+
+        <ul>
+            <li><a href="https://pt.wikipedia.org/wiki/Gale%C3%A3o">Galeão</a></li>
+            <li><a href="https://pt.wikipedia.org/wiki/Nau">Nau</a></li>
+            <li><a href="https://pt.wikipedia.org/wiki/Caravela">Caravela</a></li>
+            <li><a href="https://pt.wikipedia.org/wiki/Batalha_naval_(jogo)">Batalha Naval</a></li>
+        </ul>
+    </section>
+
+    <section id="regras">
+        <h2>Regras do Jogo</h2>
+
+        <div class="cards">
+
+            <article class="rule">
+                <h3>Grelha e Posicionamento</h3>
+                <p>
+                    Cada jogador utiliza uma grelha de 10 × 10.
+                    Os navios são posicionados na horizontal ou
+                    vertical, sem se tocarem em nenhuma direção.
+                    Podem encostar às bordas do tabuleiro.
+                </p>
+            </article>
+
+            <article class="rule">
+                <h3>Desenrolar das Jogadas</h3>
+                <p>
+                    Os jogadores jogam alternadamente.
+                    Em cada turno é disparada uma rajada de
+                    três tiros, indicando as coordenadas
+                    de linha e coluna.
+                </p>
+                <p>
+                    O adversário comunica os tiros na água,
+                    os navios atingidos, os respetivos tipos
+                    e os navios afundados.
+                </p>
+            </article>
+
+            <article class="rule">
+                <h3>Objetivo e Vitória</h3>
+                <p>
+                    Vence o primeiro jogador que conseguir
+                    afundar toda a frota adversária.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="exemplo">
+        <h2>Exemplo de Jogada</h2>
+
+        <div class="example">
+            <p>
+                <strong>Jogador A dispara:</strong>
+                (2,3), (2,4), (7,1)
+            </p>
+
+            <p><strong>Jogador B responde:</strong></p>
+
+            <ul>
+                <li>(2,3) — <span class="hit">Acertou numa Nau</span></li>
+                <li>(2,4) — <span class="hit">Acertou numa Nau (afundada!)</span></li>
+                <li>(7,1) — <span class="water">Água</span></li>
+            </ul>
+
+            <small>
+                Neste exemplo, considera-se que a Nau já tinha
+                sido atingida anteriormente.
+            </small>
+        </div>
+    </section>
+
+    <section id="equipa">
+        <h2>Equipa de Desenvolvimento</h2>
+
+        <p><strong>GrupoTP05_LEI-8</strong></p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                <tr>
+                    <th>Curso</th>
+                    <th>Número</th>
+                    <th>Nome</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+                    <td>LEI</td>
+                    <td>123171</td>
+                    <td>Inês Rito Fidalgo</td>
+                </tr>
+
+                <tr>
+                    <td>LEI</td>
+                    <td>123281</td>
+                    <td>Joana Freire Magarreiro</td>
+                </tr>
+
+                <tr>
+                    <td>LEI</td>
+                    <td>129845</td>
+                    <td>Mafalda Santas Noites Fonseca</td>
+                </tr>
+
+                <tr>
+                    <td>LEI</td>
+                    <td>129832</td>
+                    <td>André Alexandre Lopes Quintas</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="documentacao">
+        <h2>Documentação Técnica</h2>
+
+        <p>
+            Consulta o código-fonte, a documentação JavaDoc
+            e os relatórios técnicos gerados pelo Maven.
+        </p>
+
+        <a class="button" href="apidocs/index.html">
+            JavaDoc
+        </a>
+
+        <a class="button" href="project-info.html">
+            Informação do Projeto
+        </a>
+
+        <a class="button" href="project-reports.html">
+            Relatórios Maven
+        </a>
+
+        <a class="button" href="https://github.com/LEI-123171/DiscoveriesBattleshipGame">
+            Repositório GitHub
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    <p><strong>Discoveries Battleship Game</strong></p>
+    <p>Engenharia de Software — ISCTE</p>
+    <p>GrupoTP05_LEI-8 · 2026</p>
+</footer>
+
+</body>
+</html>
